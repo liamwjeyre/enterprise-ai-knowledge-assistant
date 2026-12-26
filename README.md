@@ -8,6 +8,20 @@ A practical retrieval-augmented generation (RAG) reference prototype for support
 
 The public GitHub Pages app is a dependency-free lexical retrieval and evidence-only answering demo. It does **not** make live LLM requests. An optional local Node.js service implements the actual retrieval-to-Claude generation path using only curated fictional sample IDs. The provider call has been mock-tested, not executed with live credentials.
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/)
+
+**Find the right answer—and know where it came from.**
+
+- **Business problem:** Enterprise specialists can lose time searching historical conversations, confirming when guidance changed or checking which information is still current. Without source visibility, a generated answer may compound ambiguity rather than resolve it.
+- **Experience informing the design:** At Shopify, I developed AI-assisted search tools to help teams find historical conversations across Slack and other platforms and verify earlier changes. Using Claude, I estimated that one such tool saved approximately two to three hours of search effort per week. That is a self-reported practical estimate, not a measured result of this public prototype or a business-wide saving.
+- **Solution decision:** I chose approved, versioned sources and an inspectable lexical retrieval baseline before adding optional model generation. The public demo quotes evidence, cites passages and abstains when relevance is too low. This makes the retrieval stage measurable independently from generation; the optional Claude path remains isolated and subject to source checks and human review.
+- **Enterprise implementation proposal:** Choose an authorised knowledge domain, confirm document ownership and permission model, and build an independent set of representative answerable and unanswerable questions. Compare the retrieval baseline with the current search process; evaluate quality, latency, cost and source freshness, including deliberately unsupported questions. Pilot with trained specialists, track incorrect answers and escalation, and only expand after validated permission-aware indexing and quality safeguards.
+- **Success measures:** Search effort, Retrieval quality, Grounded answers, Operational adoption.
+
+**Prototype evidence (not production results):** The public demo indexes 10 approved fictional documents and includes 16 constructed evaluation scenarios. At K=3, its expected outcomes matched all 16 fixtures, including four withheld cases; this is not an independent benchmark or production accuracy. The optional Claude request path is mock-tested, not verified against a live provider.
+
 ## Walkthrough
 
 - **Ask knowledge:** ask a fictional support question, filter by source area and candidate limit, inspect BM25-ranked passages and matched terms, follow citation links to the original passage, and see an explicit abstention or block when evidence is insufficient.
