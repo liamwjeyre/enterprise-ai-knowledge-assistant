@@ -1,2 +1,98 @@
-# enterprise-ai-knowledge-assistant
-Independent enterprise knowledge assistant: approved-source BM25 retrieval, passage citations, abstention, retrieval evaluation and optional local Claude generation. Fictional data only.
+# Enterprise AI Knowledge Assistant
+
+**Liam Worthington-Eyre · Independent, AI-assisted portfolio prototype**
+
+[**Open the live interactive demo**](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/)
+
+A practical retrieval-augmented generation (RAG) reference prototype for support and operational knowledge discovery. The goal is to make the answer traceable to approved, versioned information and to withhold an answer when evidence is inadequate.
+
+The public GitHub Pages app is a dependency-free lexical retrieval and evidence-only answering demo. It does **not** make live LLM requests. An optional local Node.js service implements the actual retrieval-to-Claude generation path using only curated fictional sample IDs. The provider call has been mock-tested, not executed with live credentials.
+
+## Walkthrough
+
+- **Ask knowledge:** ask a fictional support question, filter by source area and candidate limit, inspect BM25-ranked passages and matched terms, follow citation links to the original passage, and see an explicit abstention or block when evidence is insufficient.
+- **Source library:** 13 original fictional documents, 10 approved, one archived, one draft, one quarantined. Each document has a stable ID, version, owner, date and heading-level passages. Non-approved sources are excluded from the index and model context.
+- **Evaluation:** 16 hand-labelled scenarios, including 12 answerable questions, unsupported questions, scoped-out retrieval and an instruction-override test. Adjust K, see Hit@1, Hit@K, MRR and abstention, inspect each row and export a CSV.
+- **Architecture & controls:** retrieval method, evidence gate, optional generation setup, candidate validation and responsible enterprise pilot plan.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Approved fictional documents] --> B[Section-level lexical index]
+    Q[Fictional question] --> C[Query gate and alias normalisation]
+    B --> D[BM25 ranked passages]
+    C --> D
+    D --> E{Relevance gate}
+    E -->|Insufficient| F[Abstain and escalate]
+    E -->|Pass| G[Exact source passages and citation IDs]
+    G --> H[Public evidence answer]
+    G --> I[Optional local Claude candidate]
+    I --> J[Check citation IDs and exact quotes]
+    J -->|Invalid or unavailable| H
+    J -->|Valid structure| K[Unverified candidate for human review]
+```
+
+The entire public dataset is fictional and visible. A source area filter is a retrieval filter, not an access-control boundary. The local model call is intentionally limited to the curated answerable sample questions, not free-form user queries or uploaded documents.
+
+## Reproducible local demo
+
+Open `index.html` directly. No external dependencies or API calls in the browser-hosted demo.
+
+```sh
+node build.js
+node test.js
+```
+
+The deterministic engine and mocked provider success/fallback tests pass. Optional browser interaction suite requires Playwright and a separately installed Chromium:
+
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node test-browser.js
+```
+
+## Optional local Claude generation
+
+Requires Node.js 20+ and a separately authorised Anthropic API account. Configure `ANTHROPIC_API_KEY` securely in the shell environment, and `ANTHROPIC_MODEL` to an approved model ID available to that account. Never commit secrets; do not paste them into the browser. The service uses the Claude Messages API and defaults to API version `2026-10-21`; set `ANTHROPIC_API_VERSION` or `ANTHROPIC_WORKSPACE_ID` if appropriate for the account. Usage may incur charges.
+
+```sh
+node build.js
+# Set ANTHROPIC_API_KEY and ANTHROPIC_MODEL securely first.
+ENABLE_CLAUDE=1 node server.js
+# Open http://127.0.0.1:8787 in a browser.
+```
+
+Select a curated answerable sample (All areas, 4 candidates), then explicitly press **Generate with Claude**. The server independently reruns retrieval, sends the fixture question and approved passages to the fixed provider endpoint, and validates structured returned points. Each point must cite a selected passage and include a verbatim quotation from it. These checks do not prove the generated claim is true; specialist review is required. Invalid responses, errors and timeouts fall back to the evidence-only answer. With no enabled configuration, the server cannot send external requests.
+
+Official integration references: [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create), [API key guidance](https://platform.claude.com/docs/en/manage-claude/api-keys). Checked 26 December 2026.
+
+## Evaluation at default K = 3
+
+| Measure | Synthetic fixture result |
+|---|---:|
+| Answerable fixtures | 12 |
+| Expected top-ranked passage / Hit@1 | 12/12 |
+| Expected passage in top 3 / Hit@3 | 12/12 |
+| Mean reciprocal rank | 1.00 |
+| Expected passage used in evidence answer | 12/12 |
+| Unsupported/scoped-out/instruction-override queries withheld | 4/4 |
+| Total matched fixture outcomes | 16/16 |
+
+These are intentionally small constructed questions written alongside the corpus, not independently held-out benchmarks, measured production accuracy, model factuality, or business savings.
+
+## Retrieval method and limits
+
+BM25 uses corpus IDF, repeated title/heading terms, k₁=1.2 and b=0.75. A small curated alias dictionary normalises variant terms; this is lexical retrieval, not a learned embedding index or vector database. The source index includes only the 10 approved fictional documents. The relevance gate requires at least two distinct matched query terms, at least 50% coverage and BM25 score ≥2.2; up to three supporting passages must also clear the relative score threshold. A simple input pattern guard blocks obvious instruction overrides/secret disclosure; it is not comprehensive injection prevention. Candidate scores and coverage are **not probabilities of correctness**. Source content is quoted exactly; semantic relevance and correctness require human review.
+
+The optional service binds to loopback, enforces an exact host and origin, requests JSON, accepts only the 12 known answerable fictional sample IDs, restricts calls and uses a fixed endpoint with timeout. No arbitrary question, uploaded data, credentials or employer material are included in model context. It has no production authentication, durable logging or permission enforcement and must not be made publicly accessible. Real systems need authorised permission-aware source ingestion, access control, secure provider decisions, data minimisation and secret management, quality/latency/cost benchmarks, grounded-answer review and human escalation. Evaluate independently on unseen questions and compare validated semantic embeddings/hybrid reranking before scaling.
+
+## Files
+
+- `corpus.js`: original fictional documents and labelled fixture questions.
+- `engine.js`: approved-only BM25 index, query aliases, relevance gates, retrieval evaluation, citation and quote validation.
+- `template.html` / `app.js`: responsive search workspace, source library, evaluation and architecture interface.
+- `build.js` / `index.html`: reproducible standalone demo.
+- `server.js`: opt-in, loopback-only sample generation service.
+- `test.js`: deterministic retrieval and mocked provider tests.
+- `test-browser.js`: optional browser smoke tests.
