@@ -12,19 +12,15 @@ The public GitHub Pages app is a dependency-free lexical retrieval and evidence-
 
 [Setup and evidence-capture guide](LIVE_PILOT.md) · `node run-pilot.js` runs offline with no provider call · `node pilot-test.js` tests the evidence receipt using a mock. An explicitly authorised `node run-pilot.js --live` uses your securely configured account and reports returned metadata, validation status and zero delivery. No live call has been performed here.
 
-## Personal project case study
+## Where the idea came from
 
-[Read the full case study](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/)
+The most frustrating part of finding the answer to a support question can be remembering where it was discussed. This idea came from my work at Shopify, where I built a Claude-powered historical-search tool. My estimate was 2 to 3 hours of search effort saved per person per week; I have not measured that as a business-wide saving.
 
-**Find the right answer—and know where it came from.**
+This public version takes a more controlled approach: it searches a small collection of approved fictional documents using BM25, shows the passages it found and withholds an answer if the evidence is weak. Claude generation is optional rather than the default. That separation makes it much easier to understand why a result was returned.
 
-- **Business problem:** Enterprise specialists can lose time searching historical conversations, confirming when guidance changed or checking which information is still current. Without source visibility, a generated answer may compound ambiguity rather than resolve it.
-- **Experience informing the design:** At Shopify, I developed AI-assisted search tools to help teams find historical conversations across Slack and other platforms and verify earlier changes. I built one such tool with Claude and estimate it reduced search effort by 2–3 hours per person per week. That is a self-reported practical estimate, not a measured result of this public prototype or a business-wide saving.
-- **Solution decision:** I chose approved, versioned sources and an inspectable lexical retrieval baseline before adding optional model generation. The public demo quotes evidence, cites passages and abstains when relevance is too low. This makes the retrieval stage measurable independently from generation; the optional Claude path remains isolated and subject to source checks and human review.
-- **Enterprise implementation proposal:** Choose an authorised knowledge domain, confirm document ownership and permission model, and build an independent set of representative answerable and unanswerable questions. Compare the retrieval baseline with the current search process; evaluate quality, latency, cost and source freshness, including deliberately unsupported questions. Pilot with trained specialists, track incorrect answers and escalation, and only expand after validated permission-aware indexing and quality safeguards.
-- **Success measures:** Search effort, Retrieval quality, Grounded answers, Operational adoption.
+**What I tested:** 16 constructed questions against 10 approved fictional documents. At K=3 all 16 matched the expected outcome, including four deliberately unsupported cases. This is a small fixture set, not a production benchmark. The optional model integration has been mock-tested; a live call still needs to be verified.
 
-**Prototype evidence (not production results):** The public demo indexes 10 approved fictional documents and includes 16 constructed evaluation scenarios. At K=3, its expected outcomes matched all 16 fixtures, including four withheld cases; this is not an independent benchmark or production accuracy. The optional Claude request path is mock-tested, not verified against a live provider.
+[Read the case study](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html) · [Try the demo](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/)
 
 ## Walkthrough
 
@@ -117,4 +113,4 @@ The optional service binds to loopback, enforces an exact host and origin, reque
 
 ## Visual assets
 
-Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+The artwork, icons and sharing images live in the [portfolio assets folder](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). For a local preview with the original styling, put that folder alongside this project so the relative `../assets/` paths work. The app logic does not need the artwork.
