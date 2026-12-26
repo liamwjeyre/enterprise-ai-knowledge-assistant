@@ -1,7 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict'),E=require('./engine.js'),S=require('./server.js');
 (async()=>{
- assert.equal(E.docs.length,13);assert.equal(E.eligible.length,10);assert(E.index.every(c=>c.status==='Approved'));assert.equal(new Set(E.index.map(c=>c.id)).size,E.index.length);
+ assert.equal(E.docs.length,13);
+ assert.equal(E.eligible.length,10);
+ assert(E.index.every(c=>c.status==='Approved'));
+ assert.equal(new Set(E.index.map(c=>c.id)).size,E.index.length);
  const tests=E.evaluate();assert.equal(tests.passed,16);assert.equal(tests.hit1,12);assert.equal(tests.abstained,4);
  const known=E.search(E.fixtures[0].q);assert.equal(known.state,'grounded');assert.equal(known.evidence[0].id,'KB-101:401-token');
  assert(E.search('duplicate payment investigation','Integrations').state==='abstain');
@@ -15,7 +18,15 @@ const assert=require('node:assert/strict'),E=require('./engine.js'),S=require('.
  assert(!E.candidate({points:[]},known.evidence).ok);
  assert.equal((await S.generate('T01',{cfg:{enabled:false}})).kind,'disabled');
  let calls=0;const cfg={enabled:true,key:'test-placeholder',model:'test-model',version:'test-version'};
- const mock=async(url,p)=>{calls++;assert.equal(url,'https://api.anthropic.com/v1/messages');assert.equal(p.redirect,'error'); const req=JSON.parse(p.body);let payload=JSON.parse(req.messages[0].content);assert.equal(payload.fictionalQuestion,E.fixtures[0].q);assert(payload.approvedPassages.every(c=>E.index.some(x=>x.id===c.id)));return {ok:true,json:async()=>({content:[{type:'text',text:JSON.stringify({points:[point]})}]})};};
+ const mock=async(url,p)=>{calls++;
+   assert.equal(url,'https://api.anthropic.com/v1/messages');
+   assert.equal(p.redirect,'error');
+   const req=JSON.parse(p.body);
+   let payload=JSON.parse(req.messages[0].content);
+   assert.equal(payload.fictionalQuestion,E.fixtures[0].q);
+   assert(payload.approvedPassages.every(c=>E.index.some(x=>x.id===c.id)));
+   return {ok:true,json:async()=>({content:[{type:'text',text:JSON.stringify({points:[point]})}]})};
+ };
  assert.equal((await S.generate('T15',{cfg,fetchImpl:mock})).kind,'rejected');assert.equal(calls,0);
  assert.equal((await S.generate('T01',{cfg,fetchImpl:mock})).kind,'candidate');assert.equal(calls,1);
  assert.equal((await S.generate('T01',{cfg,fetchImpl:async()=>({ok:true,json:async()=>({content:[{type:'text',text:'not JSON'}]})})})).kind,'fallback');

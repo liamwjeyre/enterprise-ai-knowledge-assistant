@@ -8,6 +8,10 @@ A practical retrieval-augmented generation (RAG) reference prototype for support
 
 The public GitHub Pages app is a dependency-free lexical retrieval and evidence-only answering demo. It does **not** make live LLM requests. An optional local Node.js service implements the actual retrieval-to-Claude generation path using only curated fictional sample IDs. The provider call has been mock-tested, not executed with live credentials.
 
+## Run the evidence pilot yourself
+
+[Setup and evidence-capture guide](LIVE_PILOT.md) · `node run-pilot.js` runs offline with no provider call · `node pilot-test.js` tests the evidence receipt using a mock. An explicitly authorised `node run-pilot.js --live` uses your securely configured account and reports returned metadata, validation status and zero delivery. No live call has been performed here.
+
 ## Personal project case study
 
 [Read the full case study](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/)
