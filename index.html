@@ -46,9 +46,64 @@ nav button{white-space:normal}
 nav button .nav-svg{filter:brightness(0) invert(1);opacity:.8}
 
 .portfolio-back{display:block;width:fit-content;color:inherit;font-size:12px;font-weight:600;margin:8px 0;text-decoration:underline;text-underline-offset:3px}
-</style><link rel="icon" type="image/svg+xml" href="../assets/enterprise-ai-knowledge-assistant-favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/enterprise-ai-knowledge-assistant-favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="../assets/enterprise-ai-knowledge-assistant-apple-touch.png"><link rel="manifest" href="../assets/enterprise-ai-knowledge-assistant.webmanifest"><meta name="theme-color" content="#292039"><link rel="canonical" href="https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/"><meta property="og:type" content="website"><meta property="og:site_name" content="Liam Worthington-Eyre | Portfolio"><meta property="og:title" content="Enterprise AI Knowledge Assistant"><meta property="og:description" content="Source-grounded knowledge discovery"><meta property="og:url" content="https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/"><meta property="og:image" content="https://liamwjeyre.github.io/assets/enterprise-ai-knowledge-assistant-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Enterprise AI Knowledge Assistant: Source-grounded knowledge discovery"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Enterprise AI Knowledge Assistant"><meta name="twitter:description" content="Source-grounded knowledge discovery"><meta name="twitter:image" content="https://liamwjeyre.github.io/assets/enterprise-ai-knowledge-assistant-og.png"></head>
-<body><header class="top"><div class="brand"><div class="mark" aria-hidden="true"><img alt="" src="../assets/enterprise-ai-knowledge-assistant-favicon.svg" width="32" height="32"></div><div><strong>Enterprise AI Knowledge Assistant</strong><small>Evidence-grounded knowledge discovery</small><a class="project-case-link" href="case-study.html">Read project case study</a>
-<a class="portfolio-back" href="../index.html">Portfolio home</a></div></div><nav class="nav" aria-label="Main navigation"><button data-view="ask" aria-current="page"><img class="nav-svg" src="../assets/ink-search.svg" alt="" width="17" height="17">Ask knowledge</button><button data-view="library"><img class="nav-svg" src="../assets/ink-search.svg" alt="" width="17" height="17">Source library</button><button data-view="eval"><img class="nav-svg" src="../assets/ink-chart.svg" alt="" width="17" height="17">Evaluation</button><button data-view="method"><img class="nav-svg" src="../assets/ink-workflow.svg" alt="" width="17" height="17">Architecture &amp; controls</button></nav><div class="identity"><b>Liam Worthington-Eyre</b>Independent AI-assisted portfolio</div></header>
+</style><link rel="icon" type="image/svg+xml" href="../assets/enterprise-ai-knowledge-assistant-favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/enterprise-ai-knowledge-assistant-favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="../assets/enterprise-ai-knowledge-assistant-apple-touch.png"><link rel="manifest" href="../assets/enterprise-ai-knowledge-assistant.webmanifest"><meta name="theme-color" content="#292039"><link rel="canonical" href="https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/"><meta property="og:type" content="website"><meta property="og:site_name" content="Liam Worthington-Eyre | Portfolio"><meta property="og:title" content="Enterprise AI Knowledge Assistant"><meta property="og:description" content="Source-grounded knowledge discovery"><meta property="og:url" content="https://liamwjeyre.github.io/enterprise-ai-knowledge-assistant/"><meta property="og:image" content="https://liamwjeyre.github.io/assets/enterprise-ai-knowledge-assistant-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Enterprise AI Knowledge Assistant: Source-grounded knowledge discovery"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Enterprise AI Knowledge Assistant"><meta name="twitter:description" content="Source-grounded knowledge discovery"><meta name="twitter:image" content="https://liamwjeyre.github.io/assets/enterprise-ai-knowledge-assistant-og.png"><style>
+/* Shared portfolio navigation. Scoped to avoid changing demo controls. */
+.portfolio-demo-bar {
+  box-sizing: border-box;
+  grid-area: portfolio;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 2px clamp(12px, 3vw, 32px);
+  background: #0e1e23;
+  color: #f0f8f5;
+  border-bottom: 1px solid #395359;
+  font: 700 14px/1.3 Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+.portfolio-demo-bar .portfolio-demo-owner {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.portfolio-demo-bar .portfolio-demo-link {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 7px;
+  color: #73e8c9;
+  background: transparent;
+  border-radius: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+  font: inherit;
+}
+.portfolio-demo-bar .portfolio-demo-link:hover {
+  background: #234b46;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portfolio-demo-bar .portfolio-demo-link:focus-visible {
+  outline: 3px solid #a7f5df;
+  outline-offset: -3px;
+}
+@media (max-width: 450px) {
+  .portfolio-demo-bar { gap: 4px; padding-inline: 8px; }
+  .portfolio-demo-bar .portfolio-demo-link { padding-inline: 5px; }
+}
+</style>
+</head>
+<body>
+<div class="portfolio-demo-bar" role="navigation" aria-label="Portfolio navigation">
+  <span class="portfolio-demo-owner">Liam Worthington-Eyre</span>
+  <a class="portfolio-demo-link" href="../index.html">Back to portfolio</a>
+  <a class="portfolio-demo-link" href="case-study.html">Case study</a>
+</div>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true"><img alt="" src="../assets/enterprise-ai-knowledge-assistant-favicon.svg" width="32" height="32"></div><div><strong>Enterprise AI Knowledge Assistant</strong><small>Evidence-grounded knowledge discovery</small></div></div><nav class="nav" aria-label="Main navigation"><button data-view="ask" aria-current="page"><img class="nav-svg" src="../assets/ink-search.svg" alt="" width="17" height="17">Ask knowledge</button><button data-view="library"><img class="nav-svg" src="../assets/ink-search.svg" alt="" width="17" height="17">Source library</button><button data-view="eval"><img class="nav-svg" src="../assets/ink-chart.svg" alt="" width="17" height="17">Evaluation</button><button data-view="method"><img class="nav-svg" src="../assets/ink-workflow.svg" alt="" width="17" height="17">Architecture &amp; controls</button></nav><div class="identity"><b>Liam Worthington-Eyre</b>Independent AI-assisted portfolio</div></header>
 <main class="main" id="content"></main>
 <script>/* Fictional public demo corpus. These are not Shopify policies or real company documents. */
 (function(root){'use strict';
